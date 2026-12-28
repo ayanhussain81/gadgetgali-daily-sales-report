@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "CallLambda", "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:*:<account-id>:function:gadgetgali-check-file*" },
+    { "Sid": "RunGlueJob", "Effect": "Allow",
+      "Action": ["glue:StartJobRun", "glue:GetJobRun", "glue:GetJobRuns", "glue:BatchStopJobRun"],
+      "Resource": "*" },
+    { "Sid": "RunAthena", "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:StopQueryExecution", "athena:GetQueryExecution",
+                 "athena:GetQueryResults", "athena:GetDataCatalog", "athena:GetWorkGroup"],
+      "Resource": "*" },
+    { "Sid": "UseCatalog", "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables",
+                 "glue:GetPartition", "glue:GetPartitions", "glue:BatchGetPartition",
+                 "glue:CreatePartition", "glue:BatchCreatePartition"],
+      "Resource": "*" },
+    { "Sid": "UseLake", "Effect": "Allow",
+      "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject", "s3:PutObject",
+                 "s3:AbortMultipartUpload", "s3:ListBucketMultipartUploads", "s3:ListMultipartUploadParts"],
+      "Resource": ["arn:aws:s3:::gadgetgali-lake-<you>", "arn:aws:s3:::gadgetgali-lake-<you>/*"] },
+    { "Sid": "LogRun", "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": "arn:aws:dynamodb:*:<account-id>:table/gadgetgali-pipeline-runs" },
+    { "Sid": "SendEmail", "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:*:<account-id>:gadgetgali-daily-report" }
+  ]
+}

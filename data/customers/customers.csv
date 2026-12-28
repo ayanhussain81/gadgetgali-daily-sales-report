@@ -1,0 +1,151 @@
+customer_id,customer_name,city,signup_date
+C001,Ayesha Raza,Karachi,2026-05-23
+C002,Maryam Siddiqui,Islamabad,2025-04-07
+C003,Imran Siddiqui, Lahore ,2025-01-03
+C004,Hamza Qureshi, Islamabad ,2025-04-15
+C005,Ali Ahmed,Peshawar,2026-07-09
+C006,Imran Qureshi,karachi,2025-01-30
+C007,Maryam Tariq, Lahore ,2025-08-27
+C008,Usman Qureshi,karachi,2025-10-24
+C009,Imran Khan,Peshawar,2025-10-31
+C010,Hina Siddiqui, Karachi ,2025-07-14
+C011,Sana Tariq, Karachi ,2026-02-07
+C012,Ali Tariq,Lahore,2026-02-18
+C013,Bilal Shaikh, Lahore ,2026-01-19
+C014,Usman Khan,Karachi,2026-06-18
+C015,Hina Tariq,Faisalabad,2026-04-26
+C016,Zainab Siddiqui,Karachi,2025-06-22
+C017,Ali Qureshi, Lahore ,2026-07-16
+C018,Omar Shaikh, Karachi ,2025-12-28
+C019,Hamza Ahmed,lahore,2026-06-09
+C020,Omar Qureshi,islamabad,2025-02-27
+C021,Hina Qureshi, Lahore ,2026-02-28
+C022,Hina Siddiqui,LAHORE,2025-01-02
+C023,Sana Shaikh,lahore,2025-01-29
+C024,Usman Malik, Islamabad ,2026-08-22
+C025,Ayesha Raza,Karachi,2025-03-14
+C026,Ali Tariq,Karachi,2025-10-15
+C027,Ayesha Malik,KARACHI,2025-10-25
+C028,Bilal Raza, Karachi ,2025-06-22
+C029,Usman Raza,lahore,2025-11-26
+C030,Ayesha Ahmed,LAHORE,2026-01-31
+C031,Fatima Raza,Karachi,2025-09-17
+C032,Omar Qureshi, Faisalabad ,2026-03-19
+C033,Ali Qureshi,Islamabad,2026-02-11
+C034,Zainab Malik,karachi,2026-06-03
+C035,Omar Qureshi, Lahore ,2026-04-07
+C036,Usman Ahmed,karachi,2026-08-13
+C037,Usman Siddiqui,Islamabad,2025-11-02
+C038,Fatima Ahmed,KARACHI,2025-03-14
+C039,Hamza Raza,Faisalabad,2026-03-03
+C040,Bilal Ahmed, Lahore ,2025-02-08
+C041,Fatima Tariq,Lahore,2026-06-06
+C042,Fatima Shaikh,Karachi,2025-07-30
+C043,Imran Qureshi,lahore,2025-04-17
+C044,Imran Raza, Peshawar ,2026-05-27
+C045,Sana Siddiqui,KARACHI,2025-01-19
+C046,Hina Malik,KARACHI,2026-03-16
+C047,Usman Khan,karachi,2026-07-15
+C048,Usman Tariq, Karachi ,2025-08-29
+C049,Ali Khan,Karachi,2025-06-23
+C050,Omar Qureshi,KARACHI,2025-12-07
+C051,Hamza Shaikh,LAHORE,2025-12-15
+C052,Fatima Tariq,Karachi,2026-08-17
+C053,Ayesha Shaikh,Lahore,2026-02-21
+C054,Bilal Malik,KARACHI,2025-04-28
+C055,Imran Khan, Lahore ,2026-07-18
+C056,Ayesha Raza,KARACHI,2025-10-30
+C057,Ayesha Tariq,LAHORE,2025-04-21
+C058,Hamza Ahmed, Islamabad ,2025-01-15
+C059,Ayesha Ahmed,Karachi,2025-09-03
+C060,Sana Siddiqui,Islamabad,2025-04-29
+C061,Usman Qureshi,Lahore,2025-04-16
+C062,Imran Raza, Lahore ,2025-09-17
+C063,Hina Khan,Islamabad,2025-11-22
+C064,Ali Raza, Karachi ,2025-11-24
+C065,Hina Siddiqui,Lahore,2025-03-07
+C066,Sana Tariq,Peshawar,2025-09-14
+C067,Sana Tariq,KARACHI,2025-09-23
+C068,Fatima Raza,Karachi,2025-09-10
+C069,Hamza Khan,karachi,2025-04-03
+C070,Usman Shaikh,Lahore,2026-02-04
+C071,Ali Shaikh,Quetta,2025-11-21
+C072,Sana Raza,Islamabad,2025-12-09
+C073,Sana Khan,Karachi,2025-08-14
+C074,Fatima Siddiqui,Karachi,2025-10-02
+C075,Ayesha Khan,Lahore,2025-01-11
+C076,Hina Tariq,karachi,2025-06-07
+C077,Hina Khan, Karachi ,2025-06-27
+C078,Bilal Malik,KARACHI,2025-11-09
+C079,Omar Raza,Karachi,2025-07-31
+C080,Zainab Ahmed,KARACHI,2026-07-21
+C081,Zainab Qureshi,Faisalabad,2025-11-03
+C082,Bilal Ahmed,Lahore,2025-09-16
+C083,Usman Tariq,islamabad,2026-07-17
+C084,Maryam Tariq,Karachi,2026-02-10
+C085,Bilal Raza,faisalabad,2025-01-25
+C086,Imran Ahmed,Islamabad,2025-12-30
+C087,Sana Malik,Lahore,2025-09-23
+C088,Hamza Siddiqui, Quetta ,2026-02-15
+C089,Ayesha Qureshi,karachi,2025-01-08
+C090,Hina Tariq,Karachi,2025-09-02
+C091,Usman Tariq,Karachi,2026-02-27
+C092,Sana Raza,Karachi,2025-02-19
+C093,Omar Shaikh,Peshawar,2026-06-08
+C094,Fatima Raza,ISLAMABAD,2025-11-03
+C095,Hina Malik,faisalabad,2025-03-29
+C096,Sana Siddiqui,Faisalabad,2025-06-09
+C097,Fatima Ahmed,karachi,2026-02-08
+C098,Hina Siddiqui, Islamabad ,2025-06-18
+C099,Ali Khan,LAHORE,2025-04-14
+C100,Ayesha Malik, Karachi ,2025-03-25
+C101,Fatima Siddiqui,lahore,2026-02-11
+C102,Hina Tariq,Karachi,2026-05-15
+C103,Ayesha Siddiqui, Peshawar ,2026-07-01
+C104,Ayesha Raza,LAHORE,2025-09-12
+C105,Omar Ahmed,Karachi,2026-06-26
+C106,Ali Ahmed, Lahore ,2025-09-06
+C107,Fatima Malik,FAISALABAD,2025-06-01
+C108,Hamza Raza, Lahore ,2025-09-14
+C109,Maryam Malik, Faisalabad ,2026-01-01
+C110,Ayesha Qureshi, Lahore ,2026-01-28
+C111,Ayesha Ahmed,Karachi,2026-08-06
+C112,Omar Raza,Islamabad,2025-03-18
+C113,Sana Raza,lahore,2026-05-31
+C114,Omar Shaikh,Lahore,2025-05-07
+C115,Maryam Shaikh,LAHORE,2026-07-07
+C116,Zainab Tariq,Karachi,2026-01-22
+C117,Omar Ahmed,KARACHI,2026-06-08
+C118,Maryam Siddiqui,KARACHI,2025-06-24
+C119,Usman Qureshi,LAHORE,2026-06-23
+C120,Imran Siddiqui,karachi,2025-12-11
+C121,Sana Khan,faisalabad,2025-09-11
+C122,Usman Raza,Lahore,2026-02-21
+C123,Bilal Siddiqui,ISLAMABAD,2025-07-02
+C124,Sana Ahmed,ISLAMABAD,2025-09-28
+C125,Imran Raza,Islamabad,2026-04-19
+C126,Maryam Malik,faisalabad,2026-06-07
+C127,Omar Khan, Karachi ,2026-03-09
+C128,Ayesha Tariq,Karachi,2025-06-18
+C129,Bilal Khan,lahore,2025-10-10
+C130,Fatima Qureshi,Lahore,2025-12-08
+C131,Ayesha Shaikh,karachi,2026-06-08
+C132,Ali Malik,LAHORE,2026-07-24
+C133,Sana Qureshi,karachi,2026-07-29
+C134,Maryam Raza, Karachi ,2025-12-04
+C135,Hamza Qureshi,Islamabad,2026-02-17
+C136,Imran Qureshi,KARACHI,2025-07-14
+C137,Zainab Malik, Karachi ,2026-03-31
+C138,Zainab Malik, Lahore ,2025-09-26
+C139,Bilal Malik,Lahore,2026-03-28
+C140,Imran Qureshi,Karachi,2025-07-31
+C141,Hamza Khan,Islamabad,2025-08-22
+C142,Maryam Khan,Karachi,2025-02-16
+C143,Sana Ahmed,Karachi,2025-02-05
+C144,Omar Tariq,LAHORE,2025-10-09
+C145,Zainab Malik,Karachi,2025-08-16
+C146,Maryam Tariq,karachi,2025-06-22
+C147,Fatima Raza,quetta,2026-07-15
+C148,Fatima Tariq,LAHORE,2025-12-05
+C149,Ayesha Qureshi,Lahore,2025-02-17
+C150,Ali Tariq,KARACHI,2026-01-28

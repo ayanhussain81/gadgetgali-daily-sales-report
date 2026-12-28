@@ -1,0 +1,8 @@
+run_date,raw_rows,duplicate_rows,rejected_orders,clean_orders,revenue,top_product
+2026-12-01,209,5,9,195,1027400,Earbuds
+2026-12-02,181,5,9,167,921900,Power Bank
+2026-12-03,187,5,9,173,924900,Headphones
+2026-12-04,192,5,9,178,964400,Power Bank
+2026-12-05,303,5,9,289,1528900,Power Bank
+2026-12-06,278,5,9,264,1612400,Power Bank
+2026-12-07,212,5,9,198,1022800,Earbuds

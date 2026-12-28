@@ -1,0 +1,130 @@
+{
+  "Comment": "GadgetGali daily sales report",
+  "QueryLanguage": "JSONata",
+  "StartAt": "Settings",
+  "States": {
+    "Settings": {
+      "Type": "Pass",
+      "Assign": {
+        "bucket": "gadgetgali-lake-<you>",
+        "topic_arn": "arn:aws:sns:<region>:<account-id>:gadgetgali-daily-report",
+        "run_date": "{% $substring($states.input.run_date, 0, 10) %}"
+      },
+      "Next": "Check file"
+    },
+    "Check file": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "gadgetgali-check-file",
+        "Payload": { "bucket": "{% $bucket %}", "run_date": "{% $run_date %}" }
+      },
+      "Assign": {
+        "file_ok": "{% $states.result.Payload.ok %}",
+        "reason": "{% $states.result.Payload.reason %}"
+      },
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "Assign": { "reason": "{% 'Check file: ' & $states.errorOutput.Error %}" }, "Next": "Log failure" }],
+      "Next": "Is the file OK?"
+    },
+    "Is the file OK?": {
+      "Type": "Choice",
+      "Choices": [{ "Condition": "{% $file_ok %}", "Next": "Clean with Glue" }],
+      "Default": "Log failure"
+    },
+    "Clean with Glue": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Arguments": {
+        "JobName": "gadgetgali-clean-orders",
+        "Arguments": { "--bucket": "{% $bucket %}", "--run_date": "{% $run_date %}" }
+      },
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "Assign": { "reason": "{% 'Glue job: ' & $states.errorOutput.Error %}" }, "Next": "Log failure" }],
+      "Next": "Add partition"
+    },
+    "Add partition": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:startQueryExecution.sync",
+      "Arguments": {
+        "QueryString": "{% \"ALTER TABLE curated_orders ADD IF NOT EXISTS PARTITION (order_date='\" & $run_date & \"')\" %}",
+        "QueryExecutionContext": { "Database": "gadgetgali" },
+        "ResultConfiguration": { "OutputLocation": "{% 's3://' & $bucket & '/athena-results/' %}" }
+      },
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "Assign": { "reason": "{% 'Add partition: ' & $states.errorOutput.Error %}" }, "Next": "Log failure" }],
+      "Next": "Run report"
+    },
+    "Run report": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:startQueryExecution.sync",
+      "Arguments": {
+        "QueryString": "{% \"WITH p AS (SELECT product_name, count(*) AS orders, sum(total) AS revenue FROM curated_orders WHERE order_date = '\" & $run_date & \"' GROUP BY product_name) SELECT coalesce(sum(orders), 0) AS orders, coalesce(sum(revenue), 0) AS revenue, coalesce(max_by(product_name, revenue), 'none') AS top_product FROM p\" %}",
+        "QueryExecutionContext": { "Database": "gadgetgali" },
+        "ResultConfiguration": { "OutputLocation": "{% 's3://' & $bucket & '/athena-results/' %}" }
+      },
+      "Assign": { "query_id": "{% $states.result.QueryExecution.QueryExecutionId %}" },
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "Assign": { "reason": "{% 'Run report: ' & $states.errorOutput.Error %}" }, "Next": "Log failure" }],
+      "Next": "Read report"
+    },
+    "Read report": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:getQueryResults",
+      "Arguments": { "QueryExecutionId": "{% $query_id %}" },
+      "Assign": {
+        "orders": "{% $states.result.ResultSet.Rows[1].Data[0].VarCharValue %}",
+        "revenue": "{% $states.result.ResultSet.Rows[1].Data[1].VarCharValue %}",
+        "top_product": "{% $states.result.ResultSet.Rows[1].Data[2].VarCharValue %}"
+      },
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "Assign": { "reason": "{% 'Read report: ' & $states.errorOutput.Error %}" }, "Next": "Log failure" }],
+      "Next": "Log success"
+    },
+    "Log success": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:putItem",
+      "Arguments": {
+        "TableName": "gadgetgali-pipeline-runs",
+        "Item": {
+          "run_date": { "S": "{% $run_date %}" },
+          "started_at": { "S": "{% $states.context.Execution.StartTime %}" },
+          "status": { "S": "SUCCESS" },
+          "orders": { "N": "{% $orders %}" },
+          "revenue": { "N": "{% $revenue %}" }
+        }
+      },
+      "Next": "Email report"
+    },
+    "Email report": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Arguments": {
+        "TopicArn": "{% $topic_arn %}",
+        "Subject": "{% 'GadgetGali sales report ' & $run_date %}",
+        "Message": "{% 'Orders: ' & $orders & '\n' & 'Revenue: PKR ' & $formatNumber($number($revenue), '#,##0') & '\n' & 'Top product: ' & $top_product %}"
+      },
+      "End": true
+    },
+    "Log failure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:putItem",
+      "Arguments": {
+        "TableName": "gadgetgali-pipeline-runs",
+        "Item": {
+          "run_date": { "S": "{% $run_date %}" },
+          "started_at": { "S": "{% $states.context.Execution.StartTime %}" },
+          "status": { "S": "FAILED" },
+          "reason": { "S": "{% $reason %}" }
+        }
+      },
+      "Next": "Email failure"
+    },
+    "Email failure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Arguments": {
+        "TopicArn": "{% $topic_arn %}",
+        "Subject": "{% 'FAILED: GadgetGali sales report ' & $run_date %}",
+        "Message": "{% 'The pipeline stopped. Reason: ' & $reason %}"
+      },
+      "Next": "Failed"
+    },
+    "Failed": { "Type": "Fail", "Error": "PipelineFailed", "Cause": "See the email or the DynamoDB run log for the reason." }
+  }
+}

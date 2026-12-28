@@ -1,0 +1,13 @@
+product_id,product_name,category,list_price
+P01,Wireless Mouse,Accessories,1800
+P02,USB-C Hub,Accessories,4500
+P03,Laptop Stand,Accessories,3200
+P04,HDMI Cable,Accessories,900
+P05,Power Bank,Mobile,5500
+P06,Phone Case,Mobile,1200
+P07,Fast Charger,Mobile,2500
+P08,Earbuds,Audio,6500
+P09,Headphones,Audio,9800
+P10,Bluetooth Speaker,Audio,7200
+P11,Webcam HD,Computing,8500
+P12,Mechanical Keyboard,Computing,12500
