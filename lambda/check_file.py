@@ -9,7 +9,7 @@ COLS = {"order_id", "customer_id", "product_id", "quantity", "unit_price", "paym
 
 def lambda_handler(event, context):
     run_date = date.fromisoformat(event["run_date"])          # stops here if it is not a real date
-    key = f"raw/orders/orders_{run_date}.csv"
+    key = f"raw/data/orders/orders_{run_date}.csv"
     try:
         text = s3.get_object(Bucket=event["bucket"], Key=key)["Body"].read().decode("utf-8")
     except s3.exceptions.NoSuchKey:

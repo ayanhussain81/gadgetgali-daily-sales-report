@@ -2,6 +2,8 @@
   "Version": "2012-10-17",
   "Statement": [
     { "Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::gadgetgali-lake-<you>/raw/*" },
-    { "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::gadgetgali-lake-<you>" }
+    { "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::gadgetgali-lake-<you>" },
+    { "Effect": "Allow", "Action": "logs:CreateLogGroup", "Resource": "arn:aws:logs:*:<account-id>:log-group:/aws/lambda/gadgetgali-check-file*" },
+    { "Effect": "Allow", "Action": ["logs:CreateLogStream", "logs:PutLogEvents"], "Resource": "arn:aws:logs:*:<account-id>:log-group:/aws/lambda/gadgetgali-check-file:*" }
   ]
 }

@@ -39,7 +39,7 @@ if __name__ == "__main__":
     spark = SparkSession.builder.getOrCreate()
     read = lambda path: spark.read.option("header", True).csv(f"{lake}/raw/{path}")
 
-    good, rejected = clean(read(f"orders/orders_{day}.csv"), read("products/"), read("customers/"))
+    good, rejected = clean(read(f"data/orders/orders_{day}.csv"), read("data/products/"), read("data/customers/"))
 
     # overwrite = running the same day twice replaces that day, it never doubles it
     good.coalesce(1).write.mode("overwrite").parquet(f"{lake}/curated/orders/order_date={day}/")

@@ -33,9 +33,9 @@ If the check, cleaning or report fails, the run is logged as `FAILED` and an ale
 Use one AWS region throughout. Replace `<you>`, `<region>` and `<account-id>` in the files.
 
 1. Create an AWS budget.
-2. Create the bucket `gadgetgali-lake-<you>` and upload `data/orders`, `data/customers` and `data/products` under `raw/`.
+2. Create the bucket `gadgetgali-lake-<you>` and upload `data/orders`, `data/customers` and `data/products` under `raw/data/`.
 3. Create the IAM roles for Lambda, Glue and Step Functions from `iam/`.
-4. Run a Glue crawler on `raw/` (database `gadgetgali`), explore with `sql/02_explore_raw.sql`, then run `sql/01_create_table.sql`.
+4. Run a Glue crawler on `raw/data/` with table prefix `raw_` (database `gadgetgali`), explore with `sql/02_explore_raw.sql`, then run `sql/01_create_table.sql`.
 5. Create the Lambda function `gadgetgali-check-file` and the Glue job `gadgetgali-clean-orders` (2 workers).
 6. Create the DynamoDB table `gadgetgali-pipeline-runs` (partition key `run_date`, sort key `started_at`, both String).
 7. Create the SNS topic `gadgetgali-daily-report` and confirm your email subscription.
@@ -52,7 +52,7 @@ Start the state machine with:
 
 Sample data covers 2026-12-01 to 2026-12-07. Compare results with `data/expected_results.csv`.
 
-To test the failure path, upload `data/bad_file/orders_2026-12-08.csv` to `raw/orders/`, run that date, then delete it.
+To test the failure path, upload `data/bad_file/orders_2026-12-08.csv` to `raw/data/orders/`, run that date, then delete it.
 
 ## Test
 
